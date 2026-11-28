@@ -114,10 +114,6 @@ desconectados:
     button:
       text: COMPRAR ENTRADAS
       link: "https://www.plotpoint.es/obra-teatro/des-conectads/"
-    text2: EscenArte (Majadahonda) 27 noviembre
-    button2:
-      text: COMPRAR ENTRADAS
-      link: "https://escenarte.es/desconectads/"
 
   gallery:
     images:
