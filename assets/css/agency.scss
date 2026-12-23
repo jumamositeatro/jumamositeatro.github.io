@@ -45,6 +45,30 @@ $contact-image: "{{ site.data.style.contact-image }}";
 
 // **** Custom
 
+.bg-black {
+  background-color: $black;
+}
+
+.navbar-solid {
+  background-color: $gray-900 !important;
+}
+
+.masthead-logo {
+  width: 80%;
+}
+
+.star {
+  height: 35px;
+}
+
+.cv-bio {
+  font-size: 1.1em;
+}
+
+#portfolio .portfolio-item .portfolio-caption {
+  background-color: inherit;
+}
+
 textarea.form-control {
   height: calc(5em + .75rem + 2px);
   transition: height 0.5s;

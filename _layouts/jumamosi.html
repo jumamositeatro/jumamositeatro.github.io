@@ -2,7 +2,7 @@
 layout: default
 
 header:
-  title: "<img src='assets/img/jumamosibig.png' style='width: 80%;' alt='Jumamosi teatro'>"
+  title: "<img src='assets/img/jumamosibig.png' class='masthead-logo' alt='Jumamosi teatro'>"
   #text: ¡Última oportunidad!<br />20 de junio
   #button:
     #text: COMPRAR ENTRADAS
@@ -95,7 +95,7 @@ Compañía teatral amateur, ¡permanece atento que tenemos nuevas obras a la vue
   </div>
 </section>
 
-<div style="background-color: black;">
+<div class="bg-black">
 {% include gallery.html gallery=layout.gallery alt=site.title %}
 </div>
 
@@ -121,7 +121,7 @@ Compañía teatral amateur, ¡permanece atento que tenemos nuevas obras a la vue
             </div>
             <img class="img-fluid" src="{{ play.aboutcard.imageurl | prepend: '/assets/img/' | relative_url }}" alt="Portada {{ play.title }}">
             </a>
-            <div class="portfolio-caption" style="background-color: inherit;">
+            <div class="portfolio-caption">
             <h4>{{ play.title }}</h4>
     {% comment %}
             <p class="text-muted">{{ play.aboutcard.text | split: '

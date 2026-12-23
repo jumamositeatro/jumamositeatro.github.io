@@ -32,7 +32,7 @@ header:
   {% if personEntry[1].type == page.type or page.type == "" %}
   {% assign personId=personEntry[0] %}
   {% assign person=personEntry[1] %}
-  <section class="page-section" id="cv-{{ personId }}" style="background-color: black;">
+  <section class="page-section bg-black" id="cv-{{ personId }}">
 
 	<div class="container">
 	  <div class="row">
@@ -46,10 +46,10 @@ header:
 		<div class="col-sm-4">
 			<p></p>
 			<p>
-			<img class="mx-auto" style="width: 100%;" src="{{ person.image | prepend: '/assets/img/' | relative_url }}" alt="{{ person.name }}">
+			<img class="mx-auto w-100" src="{{ person.image | prepend: '/assets/img/' | relative_url }}" alt="{{ person.name }}">
 			</p>
 		</div>
-		<div class="col-sm-8" style="font-size: 1.10em;">
+		<div class="col-sm-8 cv-bio">
 			{{ person.description | markdownify }}
 	  	</div>
 	  </div>

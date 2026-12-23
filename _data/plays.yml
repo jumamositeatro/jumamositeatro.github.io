@@ -9,7 +9,7 @@ sirena:
     #url: ""
 
   header:
-    title: "<img src='assets/img/sirena/titulosirena.png' style='width: 100%;' alt='La sirena en la niebla'>" #La sirena en la niebla
+    title: "<img src='assets/img/sirena/titulosirena.png' class='w-100' alt='La sirena en la niebla'>" #La sirena en la niebla
     #text: ¡Última oportunidad!<br />20 de junio
     #button:
       #text: COMPRAR ENTRADAS
@@ -108,7 +108,7 @@ desconectados:
     #url: ""
 
   header:
-    title: "<img src='assets/img/desconectados/titulo.png' style='width: 100%;' alt='Des-conectados'>" #La sirena en la niebla
+    title: "<img src='assets/img/desconectados/titulo.png' class='w-100' alt='Des-conectados'>" #La sirena en la niebla
     #title: Des-conectad@s #"<img src='XXXXXXXXXXXX' style='width: 100%;' alt='Des-conectados'>" #Des-conectados
     text: <b>¡NUEVAS FECHAS!</b><br/>Plot Point 19 y 20 de diciembre
     button:
@@ -220,7 +220,7 @@ deshabitada:
     url: "https://jumamositeatro.github.io/deshabitada.html"
 
   header:
-    title: "<img src='assets/img/deshabitada/titulo.png' style='width: 100%;' alt='Des-habitada'>"
+    title: "<img src='assets/img/deshabitada/titulo.png' class='w-100' alt='Des-habitada'>"
     #title: Des-conectad@s #"<img src='XXXXXXXXXXXX' style='width: 100%;' alt='Des-conectados'>" #Des-conectados
     text: Teatro de las Aguas<br />3, 10, 18, 23, 30 diciembre
     button:
