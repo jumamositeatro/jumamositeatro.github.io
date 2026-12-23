@@ -108,12 +108,11 @@ desconectados:
     #url: ""
 
   header:
-    title: "<img src='assets/img/desconectados/titulo.png' class='w-100' alt='Des-conectados'>" #La sirena en la niebla
-    #title: Des-conectad@s #"<img src='XXXXXXXXXXXX' style='width: 100%;' alt='Des-conectados'>" #Des-conectados
-    text: <b>¡NUEVAS FECHAS!</b><br/>Plot Point 19 y 20 de diciembre
+    title: "<img src='assets/img/desconectados/titulo.png' class='w-100' alt='Des-conectados'>"
+    text: <b>¡NOS VAMOS DE GIRA!</b><br/>Tebas (Málaga) 15 de enero
     button:
-      text: COMPRAR ENTRADAS
-      link: "https://www.plotpoint.es/obra-teatro/des-conectads/"
+      text: MÁS INFORMACIÓN (pendiente publicación)
+      link: "https://www.teba.es/10942/festival-de-teatro"
 
   gallery:
     images:
