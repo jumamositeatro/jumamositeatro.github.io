@@ -8,7 +8,7 @@
               <h4 class="service-heading">{{ rating.source | markdownify }}</h4>
               <p class="stars">
                 {% for star in (1..rating.stars) %}
-                <img class="star" src="{{ '/assets/img/star.png' | relative_url }}" alt="" aria-hidden="true" />
+                <img class="star" src="{{ '/assets/img/star.png' | relative_url }}" alt="" aria-hidden="true" width="35" height="35" loading="lazy" decoding="async" />
                 {% endfor %}
               </p>
               <div class="text-muted">{{ rating.comment | markdownify }}</div>

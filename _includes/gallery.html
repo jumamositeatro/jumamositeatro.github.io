@@ -13,7 +13,7 @@
     <div class="carousel-inner">
       {% for image in include.gallery.images %}
         <div class="carousel-item {% if forloop.first -%} active {% endif %}">
-          <img class="d-block w-100" src="{{ image.path | prepend: '/assets/img/' | relative_url }}" alt="{{ image.title | default: include.alt | default: page.title | default: site.title }}">
+          <img class="d-block w-100" src="{{ image.path | prepend: '/assets/img/' | relative_url }}" alt="{{ image.title | default: include.alt | default: page.title | default: site.title }}" decoding="async"{% unless forloop.first %} loading="lazy"{% endunless %}>
         </div>
       {% endfor %}
     </div>

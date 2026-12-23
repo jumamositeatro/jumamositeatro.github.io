@@ -46,7 +46,7 @@ header:
 		<div class="col-sm-4">
 			<p></p>
 			<p>
-			<img class="mx-auto w-100" src="{{ person.image | prepend: '/assets/img/' | relative_url }}" alt="{{ person.name }}">
+			<img class="mx-auto w-100" src="{{ person.image | prepend: '/assets/img/' | relative_url }}" alt="{{ person.name }}" loading="lazy" decoding="async">
 			</p>
 		</div>
 		<div class="col-sm-8 cv-bio">
