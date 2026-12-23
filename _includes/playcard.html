@@ -10,7 +10,7 @@
       <div class="col-lg-5 mx-auto text-center">
         <img class="w-100" src="{{ include.card.imageurl | prepend: '/assets/img/' | relative_url }}" alt="Cartel {{ page.title | default: site.data.plays[page.playId].title }}" decoding="async" />
       </div>
-      <div class="col-lg-7 mx-auto text-justify">
+      <div class="col-lg-7 mx-auto text-left text-md-justify">
         <div class="large text-muted">{{ include.card.text | markdownify }}</div>
       </div>
     </div>

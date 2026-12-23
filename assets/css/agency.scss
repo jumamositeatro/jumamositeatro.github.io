@@ -65,6 +65,12 @@ $contact-image: "{{ site.data.style.contact-image }}";
   font-size: 1.1em;
 }
 
+@media (min-width: 768px) {
+  .text-md-justify {
+    text-align: justify !important;
+  }
+}
+
 #portfolio .portfolio-item .portfolio-caption {
   background-color: inherit;
 }

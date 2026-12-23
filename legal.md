@@ -1,39 +1,40 @@
 ---
 layout: page
-title: Privacy Policy
+title: Política de privacidad
 background: darkgrey
+description: "Política de privacidad de Jumamosi teatro."
 ---
 
 <div class="col-lg-12 text-center">
-	<h2 class="section-heading text-uppercase">Privacy Policy</h2>
+	<h1 class="section-heading text-uppercase">Política de privacidad</h1>
 </div>
 
-This Privacy Policy describes how your personal information is collected, used, and shared when you visit {{ site.title }} (the “Site”).
+Esta Política de privacidad describe cómo se recopila, utiliza y comparte tu información personal cuando visitas {{ site.title }} (el «Sitio»).
 
-**PERSONAL INFORMATION WE COLLECT**
+**INFORMACIÓN PERSONAL QUE RECOPILAMOS**
 
 {% if site.analytics.google %}
 
-Automatically Collected (Google Analytics):
+Recopilada automáticamente (Google Analytics):
 
-When you visit the Site, we automatically receive information about your device from your browser, such as your IP address. As you browse the Site, we also collect information about how you interact with the Site. We refer to this automatically-collected information as “Device Information”.
+Cuando visitas el Sitio, recibimos automáticamente información sobre tu dispositivo desde tu navegador, como tu dirección IP. Mientras navegas por el Sitio, también recopilamos información sobre cómo interactúas con él. Nos referimos a esta información recopilada automáticamente como «Información del dispositivo».
 
-We collect Device Information using cookies. “Cookies” are data files that are placed on your device. For more information about cookies and how to disable them, visit http://www.allaboutcookies.org.
+Recopilamos la Información del dispositivo mediante cookies. Las «cookies» son archivos de datos que se almacenan en tu dispositivo. Para más información sobre las cookies y cómo desactivarlas, visita http://www.allaboutcookies.org.
 
-We do this using Google Analytics: <https://www.google.com/intl/en/policies/privacy/>.
+Lo hacemos mediante Google Analytics: <https://policies.google.com/privacy?hl=es>.
 
-You can opt-out of Google Analytics here: <https://tools.google.com/dlpage/gaoptout>.
+Puedes inhabilitar Google Analytics aquí: <https://tools.google.com/dlpage/gaoptout?hl=es>.
 
 {% else %}
 
-We do not collect any data about you or use any cookies.
+No recopilamos ningún dato sobre ti ni utilizamos cookies.
 
 {% endif %}
 
-**CHANGES**
+**CAMBIOS**
 
-We may update this privacy policy from time to time for personal, operational, legal, or regulatory reasons.
+Podemos actualizar esta política de privacidad de vez en cuando por motivos personales, operativos, legales o normativos.
 
-**CONTACT US**
+**CONTACTO**
 
-For more information about our privacy practices or if you have questions, please contact us by email at <a href="mailto:{{ site.email }}">{{ site.email }}</a>.
+Para más información sobre nuestras prácticas de privacidad o si tienes alguna pregunta, puedes escribirnos a <a href="mailto:{{ site.email }}">{{ site.email }}</a>.

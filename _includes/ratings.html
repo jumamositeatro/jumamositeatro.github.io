@@ -7,6 +7,7 @@
         <div class="col-md-4">
               <h4 class="service-heading">{{ rating.source | markdownify }}</h4>
               <p class="stars">
+                <span class="sr-only">{{ rating.stars }} de 5 estrellas</span>
                 {% for star in (1..rating.stars) %}
                 <img class="star" src="{{ '/assets/img/star.png' | relative_url }}" alt="" aria-hidden="true" width="35" height="35" loading="lazy" decoding="async" />
                 {% endfor %}
