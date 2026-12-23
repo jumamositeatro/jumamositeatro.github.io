@@ -1,4 +1,4 @@
-<section class="page-section" id="{{ site.data.sitetext[site.locale].team.section | default: "team" }}">
+<section class="page-section" id="galeria">
     <div class="container">
     
 <div id="carouselExampleIndicators" class="carousel slide" data-ride="carousel">
@@ -13,7 +13,7 @@
     <div class="carousel-inner">
       {% for image in include.gallery.images %}
         <div class="carousel-item {% if forloop.first -%} active {% endif %}">
-          <img class="d-block w-100" src="assets/img/{{ image.path }}" alt="{{ image.title | default: "La sirena en la niebla" }}">
+          <img class="d-block w-100" src="{{ image.path | prepend: '/assets/img/' | relative_url }}" alt="{{ image.title | default: include.alt | default: page.title | default: site.title }}">
         </div>
       {% endfor %}
     </div>

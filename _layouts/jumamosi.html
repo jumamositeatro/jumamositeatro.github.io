@@ -66,7 +66,7 @@ Compañía teatral amateur, ¡permanece atento que tenemos nuevas obras a la vue
 </section>
 -->
 
-<section class="page-section" id="{{ site.data.sitetext.services.section | default: "services" }}">
+<section class="page-section" id="{{ site.data.sitetext[site.locale].services.section | default: "services" }}">
   <div class="container">
 
         <!--
@@ -96,10 +96,10 @@ Compañía teatral amateur, ¡permanece atento que tenemos nuevas obras a la vue
 </section>
 
 <div style="background-color: black;">
-{% include gallery.html gallery=layout.gallery %}
+{% include gallery.html gallery=layout.gallery alt=site.title %}
 </div>
 
-<section class="bg-lightxxx page-section" id="portfolio">
+<section class="page-section" id="portfolio">
   <div class="container">
     <div class="row">
       <div class="col-lg-12 text-center">
@@ -113,13 +113,13 @@ Compañía teatral amateur, ¡permanece atento que tenemos nuevas obras a la vue
 
       {% if play.active != false %}
         <div class="col-md-4 col-sm-6 portfolio-item">
-            <a class="portfolio-link" href="{{ playId }}.html">
+            <a class="portfolio-link" href="{{ playId | append: '.html' | prepend: '/' | relative_url }}">
             <div class="portfolio-hover">
                 <div class="portfolio-hover-content">
                 <i class="fas fa-plus fa-3x"></i>
                 </div>
             </div>
-            <img class="img-fluid" src="assets/img/{{ play.aboutcard.imageurl }}" alt="Portada {{ play.title }}">
+            <img class="img-fluid" src="{{ play.aboutcard.imageurl | prepend: '/assets/img/' | relative_url }}" alt="Portada {{ play.title }}">
             </a>
             <div class="portfolio-caption" style="background-color: inherit;">
             <h4>{{ play.title }}</h4>

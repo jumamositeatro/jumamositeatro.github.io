@@ -3,7 +3,7 @@
     <div class="container">
 	  <a class="navbar-brand js-scroll-trigger" href="#page-top">
           {%- if site.logo -%}
-            <img height="{{ site.logo.height | default: 52 }}" src="{{ site.logo.path }}"/>
+            <img height="{{ site.logo.height | default: 52 }}" src="{{ site.logo.path | relative_url }}" alt="{{ site.title }}"/>
           {%- else -%}
             {{ site.title }}
           {%- endif -%}
@@ -16,27 +16,24 @@
       <div class="collapse navbar-collapse" id="navbarResponsive">
         <ul class="navbar-nav text-uppercase ml-auto">
         {% for link in site.data.navigation.nav %}
-        <li class="nav-item {% if link.dropdown %}dropdown{% endif %}">
-          {% assign childLinks = link.dropdown | map: "url" %}
-          {% capture activeClass -%}
-            {%- if (page.url == link.url) or (childLinks contains page.url) %}
-              active {{ link.dropdown | map: "url" }}
-            {%- else -%}
-              {{ link.dropdown | map: "url" }}
-            {%- endif -%}
-          {% endcapture %}
+        <li class="nav-item{% if link.dropdown %} dropdown{% endif %}">
+          {%- assign childLinks = link.dropdown | map: "url" -%}
+          {%- assign isActive = false -%}
+          {%- if page.url == link.url or childLinks contains page.url -%}
+            {%- assign isActive = true -%}
+          {%- endif -%}
 
           {%- if link.url -%}
-            <a class="nav-link js-scroll-trigger {{ activeClass }}" href="{{ link.url }}"> {{ link.title }}</a>
+            <a class="nav-link js-scroll-trigger{% if isActive %} active{% endif %}" href="{{ link.url | relative_url }}">{{ link.title }}</a>
           {%- elsif link.section -%}
-            <a class="nav-link js-scroll-trigger {{ activeClass }}" href="#{{ link.section }}">{{ link.title }}</a>
+            <a class="nav-link js-scroll-trigger{% if isActive %} active{% endif %}" href="#{{ link.section }}">{{ link.title }}</a>
           {%- elsif link.dropdown -%}
-            <a class="nav-link dropdown-toggle {{ activeClass }}" href="#" role="button" data-toggle="dropdown" aria-expanded="false">
+            <a class="nav-link dropdown-toggle{% if isActive %} active{% endif %}" href="#" role="button" data-toggle="dropdown" aria-expanded="false">
               {{ link.title }}
             </a>
             <ul class="dropdown-menu">
               {% for sublink in link.dropdown %}
-                <li><a class="dropdown-item" href="{{ sublink.url }}">{{ sublink.title }}</a></li>
+                <li><a class="dropdown-item{% if page.url == sublink.url %} active{% endif %}" href="{{ sublink.url | relative_url }}">{{ sublink.title }}</a></li>
               {% endfor %}
             </ul>
           {%- else -%}

@@ -86,9 +86,7 @@ body.desconectados {
     &::before {
       content: "";
       position: absolute;
-      inset: 0; // Equivalente moderno a top: 0; right: 0; bottom: 0; left: 0;      background-image: url("../img/desconectados/header.jpg");
-
-      // background-image: url("../img/desconectados/header.jpg");
+      inset: 0; // Equivalente moderno a top: 0; right: 0; bottom: 0; left: 0;
       // CAPA CLARA (Overlay) sobre la imagen
       background-image: 
         linear-gradient(rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.2)), // Superposición blanca
@@ -101,9 +99,6 @@ body.desconectados {
       filter: blur(4px);
       transform: scale(1.1);
       // z-index: 1;
-    }
-    p {
-      // z-index: 2;  
     }
     .intro-text {
       padding-top: 170px;
@@ -144,9 +139,6 @@ body.deshabitada {
 }
 
 body.jumamosi {
-  .navbar-brand * {
-    display: none;
-  }
   .navbar-brand * {
     display: none;
   }

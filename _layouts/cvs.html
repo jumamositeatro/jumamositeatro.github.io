@@ -30,9 +30,9 @@ header:
 <div id="personcontainer">
   {% for personEntry in site.data.cvs %}
   {% if personEntry[1].type == page.type or page.type == "" %}
-  <section class="page-section"  id="cv-{{ personId }}" style="background-color: black;">
-      {% assign personId=personEntry[0] %}
-      {% assign person=personEntry[1] %}
+  {% assign personId=personEntry[0] %}
+  {% assign person=personEntry[1] %}
+  <section class="page-section" id="cv-{{ personId }}" style="background-color: black;">
 
 	<div class="container">
 	  <div class="row">
@@ -46,7 +46,7 @@ header:
 		<div class="col-sm-4">
 			<p></p>
 			<p>
-			<img class="mx-auto rounded-circlexx" style="width: 100%;" src="assets/img/{{ person.image }}" alt="">
+			<img class="mx-auto" style="width: 100%;" src="{{ person.image | prepend: '/assets/img/' | relative_url }}" alt="{{ person.name }}">
 			</p>
 		</div>
 		<div class="col-sm-8" style="font-size: 1.10em;">
@@ -60,8 +60,10 @@ header:
 </div>
 <script type="text/javascript">
 	var ul = document.querySelector('#personcontainer');
-	for (var i = ul.children.length; i >= 0; i--) {
-    	ul.appendChild(ul.children[Math.random() * i | 0]);
+	if (ul) {
+		for (var i = ul.children.length; i > 0; i--) {
+			ul.appendChild(ul.children[Math.random() * i | 0]);
+		}
 	}
 </script>
 
