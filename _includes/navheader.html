@@ -53,10 +53,9 @@
     <div class="container">
       <div class="intro-text">
 	  {%- if include.header.title -%}
-        <div class="intro-lead-in">{{ include.header.title | markdownify }}</div>
-	  {%- endif -%}
-	  {%- if page.title -%}
-        <div class="intro-lead-in">{{ page.title | markdownify }}</div>
+        <h1 class="intro-lead-in">{{ include.header.title | markdownify | remove: '<p>' | remove: '</p>' | strip }}</h1>
+	  {%- elsif page.title -%}
+        <h1 class="intro-lead-in">{{ page.title | markdownify | remove: '<p>' | remove: '</p>' | strip }}</h1>
 	  {%- endif -%}
 	  {%- if include.header.text -%}
         <div class="intro-heading text-uppercase">{{ include.header.text | markdownify }}</div>
