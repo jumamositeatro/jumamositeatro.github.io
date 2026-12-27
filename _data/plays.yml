@@ -58,9 +58,11 @@ sirena:
       - name: David Arroyo
         role: Fer (Ulises)
         image: sirena/team/david2.jpg
+        cv: david
       - name: Chelo Fernández
         role: Sirena
         image: sirena/team/chelo2.jpg
+        cv: Chelo
       - name: Martina Bécares
         role: Elvira
         image: sirena/team/martina3.jpg
@@ -70,6 +72,7 @@ sirena:
       - name: Elena Jurado
         role: Delfos
         image: sirena/team/elena3.jpg
+        cv: elena
       - name: Lucía Mos
         role: Púa (Beca)
         image: sirena/team/lucia4.jpg
@@ -79,6 +82,7 @@ sirena:
       - name: Álex Martínez
         role: Juglar / Castro
         image: sirena/team/alex2.jpg
+        cv: Alex
 
   teamtec:
     title: Equipo técnico
@@ -87,6 +91,7 @@ sirena:
       - name: Andrés Viedma
         role: Dirección / guión
         image: sirena/team/andres.jpg
+        cv: andres
 
 desconectados:
   active: true
@@ -143,18 +148,23 @@ desconectados:
       - name: Álex Martínez Monge
         role: Pedro
         image: desconectados/team/alex3.jpg
+        cv: Alex
       - name: Andrés Viedma
         role: Toni
         image: desconectados/team/andres.jpg
+        cv: andres
       - name: Chelo Fernández
         role: Eva
         image: desconectados/team/chelo.jpg
+        cv: Chelo
       - name: Elena Jurado
         role: Ana
         image: desconectados/team/elena.jpg
+        cv: elena
       - name: David Arroyo
         role: Marcos
         image: desconectados/team/david.jpg
+        cv: david
       - name: Rebeca Liviano
         role: Sofía
         image: desconectados/team/rebeca.jpg
@@ -166,10 +176,12 @@ desconectados:
       - name: David Arroyo
         role: Dirección / Guión
         image: sirena/team/david.jpg
+        cv: david
 
       - name: Andrés Viedma
         role: Guión
         image: sirena/team/andres.jpg
+        cv: andres
 
       - name: Román Wang
         role: Técnico
@@ -259,3 +271,4 @@ deshabitada:
       - name: Elena Jurado
         role: Dirección / Guión
         image: nosotros/elena.jpg
+        cv: elena

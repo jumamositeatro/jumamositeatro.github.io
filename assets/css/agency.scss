@@ -135,3 +135,45 @@ body.nosotros {
   --masthead-intro-padding-top-md: 90px;
   --masthead-intro-padding-bottom-md: 0;
 }
+
+.team-member-trigger {
+  cursor: pointer;
+
+  img {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  &:hover img,
+  &:focus img {
+    transform: scale(1.03);
+    box-shadow: 0 0 0 4px $primary;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $primary;
+    outline-offset: 4px;
+  }
+}
+
+.team-modal-content {
+  background-color: $gray-900;
+  color: $white;
+  border: 1px solid $gray-700;
+
+  .close {
+    opacity: 0.85;
+    text-shadow: none;
+  }
+
+  .modal-title {
+    font-size: 1.5rem;
+  }
+}
+
+.team-modal-bio {
+  line-height: 1.7;
+
+  p:last-child {
+    margin-bottom: 0;
+  }
+}

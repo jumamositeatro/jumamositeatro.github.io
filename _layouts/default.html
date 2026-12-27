@@ -25,5 +25,40 @@
 	  <!-- Custom scripts for this template -->
 	  <script src="{{ '/assets/js/agency.min.js' | relative_url }}"></script>
 
+	  <!-- Team member modal -->
+	  <div class="modal fade" id="teamModal" tabindex="-1" role="dialog" aria-labelledby="teamModalLabel" aria-hidden="true">
+	    <div class="modal-dialog modal-dialog-centered modal-lg" role="document">
+	      <div class="modal-content team-modal-content">
+	        <div class="modal-header border-0 pb-0">
+	          <div>
+	            <h5 class="modal-title" id="teamModalLabel"></h5>
+	            <p class="text-muted mb-0" id="teamModalRole"></p>
+	          </div>
+	          <button type="button" class="close text-white" data-dismiss="modal" aria-label="Cerrar">
+	            <span aria-hidden="true">&times;</span>
+	          </button>
+	        </div>
+	        <div class="modal-body">
+	          <div class="row">
+	            <div class="col-md-4 mb-3 mb-md-0">
+	              <img id="teamModalImage" class="img-fluid rounded" src="" alt="">
+	            </div>
+	            <div class="col-md-8 team-modal-bio" id="teamModalBio"></div>
+	          </div>
+	        </div>
+	      </div>
+	    </div>
+	  </div>
+	  <script>
+	    $('#teamModal').on('show.bs.modal', function (event) {
+	      var $trigger = $(event.relatedTarget);
+	      var bioId = $trigger.data('bio-id');
+	      $('#teamModalLabel').text($trigger.data('name') || '');
+	      $('#teamModalRole').text($trigger.data('role') || '');
+	      $('#teamModalImage').attr('src', $trigger.data('image') || '').attr('alt', $trigger.data('name') || '');
+	      $('#teamModalBio').html(bioId ? ($('#' + bioId).html() || '') : '');
+	    });
+	  </script>
+
   </body>
 </html>
