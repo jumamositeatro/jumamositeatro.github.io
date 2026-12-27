@@ -1,10 +1,10 @@
 <!-- Navigation -->
 <nav
-  class="navbar navbar-expand-lg navbar-dark fixed-top navbar-solid"
+  class="navbar navbar-expand-lg navbar-dark fixed-top{% if include.solid %} navbar-solid{% endif %}"
   id="mainNav"
 >
   <div class="container">
-    <a class="navbar-brand js-scroll-trigger" href="{{ '/' | relative_url }}">
+    <a class="navbar-brand js-scroll-trigger" href="#page-top">
       {%- if site.logo -%}
       <img
         height="{{ site.logo.height | default: 52 }}"
@@ -39,9 +39,7 @@
             >{{ link.title }}</a
           >
           {%- elsif link.section -%}
-          <a
-            class="nav-link js-scroll-trigger{% if isActive %} active{% endif %}"
-            href="{{ '/' | relative_url }}#{{ link.section }}"
+          <a class="nav-link js-scroll-trigger{% if isActive %} active{% endif %}" href="#{{ link.section }}"
             >{{ link.title }}</a
           >
           {%- elsif link.dropdown -%}
@@ -75,3 +73,39 @@
   </div>
 </nav>
 <!-- End Navigation -->
+{% if include.header or include.masthead %}
+<!-- Header -->
+<header class="masthead">
+  <div class="posthead">
+    <div class="container">
+      <div class="intro-text">
+        {%- if include.header.title_image -%}
+        <h1 class="intro-lead-in">
+          <img
+            src="{{ include.header.title_image | prepend: '/assets/img/' | relative_url }}"
+            alt="{{ include.header.alt | default: page.title | default: site.title }}"
+          />
+        </h1>
+        {%- elsif include.header.title -%}
+        <h1 class="intro-lead-in">{{ include.header.title | markdownify | remove: '<p>' | remove: '</p>' | strip }}</h1>
+        {%- elsif page.title -%}
+        <h1 class="intro-lead-in">{{ page.title | markdownify | remove: '<p>' | remove: '</p>' | strip }}</h1>
+        {%- endif -%}
+        {%- if include.header.text -%}
+        <div class="intro-heading text-uppercase">{{ include.header.text | markdownify }}</div>
+        {%- endif -%}
+        {%- if include.header.button -%}
+        <a class="btn btn-primary btn-xl text-uppercase js-scroll-trigger" href="{{ include.header.button.link }}">{{ include.header.button.text }}</a>
+        {%- endif -%}
+        {%- if include.header.text2 -%}
+        <div class="intro-heading text-uppercase intro-heading-2">{{ include.header.text2 | markdownify }}</div>
+        {%- endif -%}
+        {%- if include.header.button2 -%}
+        <a class="btn btn-primary btn-xl text-uppercase js-scroll-trigger" href="{{ include.header.button2.link }}">{{ include.header.button2.text }}</a>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</header>
+<!-- End Header -->
+{% endif %}

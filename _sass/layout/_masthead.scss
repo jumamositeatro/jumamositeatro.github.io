@@ -1,21 +1,32 @@
+@use "../base/mixins" as *;
+
 // Styling for the masthead
 header.masthead {
   text-align: center;
   color: white;
-  //background-image: url("#{$header-image}");
+  background-image: var(--masthead-background, none);
   background-repeat: no-repeat;
   background-attachment: scroll;
   background-position: center center;
   background-size: cover;
+
+  .posthead {
+    backdrop-filter: var(--masthead-posthead-filter, none);
+  }
+
   .intro-text {
-    padding-top: 150px;
-    padding-bottom: 100px;
+    padding-top: var(--masthead-intro-padding-top, 150px);
+    padding-bottom: var(--masthead-intro-padding-bottom, 100px);
     .intro-lead-in {
       font-size: 22px;
       font-weight: bold;
       line-height: 22px;
       margin-bottom: 25px;
       @include serif-font;
+
+      img {
+        width: var(--masthead-title-width, 100%);
+      }
     }
     .intro-heading {
       font-size: 50px;
@@ -29,8 +40,8 @@ header.masthead {
 @media (min-width: 768px) {
   header.masthead {
     .intro-text {
-      padding-top: 300px;
-      padding-bottom: 200px;
+      padding-top: var(--masthead-intro-padding-top-md, 300px);
+      padding-bottom: var(--masthead-intro-padding-bottom-md, 200px);
       .intro-lead-in {
         font-size: 40px;
         font-weight: bold;

@@ -1,6 +1,6 @@
 {% if page.url == '/' %}
 <!-- Contact -->
-{% assign contact_data = site.data.sitetext[site.locale].contact | default: site.data.sitetext.contact %}
+{% assign contact_data = site.data.sitetext[site.locale].contact %}
 <section class="page-section" id="{{ contact_data.section | default: 'contact' }}">
   <div class="container">
     <div class="row">

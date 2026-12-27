@@ -1,4 +1,8 @@
-// Variables
+// Variables (configured from assets/css/agency.scss with @use ... with (...))
+$primary: #fed136 !default;
+$white: #fff !default;
+$black: #000 !default;
+$contact-image: "../img/contact.png" !default;
 
 // Restated Bootstrap Variables
 $gray-100: #f8f9fa !default;

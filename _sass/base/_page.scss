@@ -1,7 +1,15 @@
+@use "sass:color";
+@use "variables" as *;
+@use "mixins" as *;
+
 // Global styling for this template
 body {
+  --page-background: #{$gray-900};
+  --page-background-image: none;
+
   overflow-x: hidden;
-  background-color: $gray-900;
+  background-color: var(--page-background);
+  background-image: var(--page-background-image);
   background-position: bottom;
   background-repeat: no-repeat;
   background-size: auto 100%;
@@ -16,7 +24,7 @@ p {
 a {
   color: $primary;
   &:hover {
-    color: darken($primary, 10%);
+    color: color.adjust($primary, $lightness: -10%);
   }
 }
 

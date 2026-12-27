@@ -3,7 +3,7 @@ layout: default
 ---
 {% assign play = site.data.plays[page.playId] %}
 
-{% include navheader.html header=play.header %}
+{% include nav.html header=play.header %}
 
 {% include gallery.html gallery=play.gallery alt=play.title %}
 {% include playcard.html card=play.aboutcard %}

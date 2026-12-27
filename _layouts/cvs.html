@@ -1,31 +1,7 @@
 ---
 layout: default
-
-header:
-  #title: "{{ page.title }}"
-  #title: "<img src='assets/img/jumamosibig.png' style='width: 80%;' alt='Jumamosi teatro'>"
-  #text: ¡Última oportunidad!<br />20 de junio
-  #button:
-    #text: COMPRAR ENTRADAS
-    #link: "https://www.atrapalo.com/entradas/la-sirena-en-la-niebla_e4921146/"
-
 ---
-{% include navheader.html header=layout.header %}
-
-{% comment %}
-<section class="page-section" id="cvs" style="background-color: black;">
-	{% assign personId=personEntry[0] %}
-	{% assign person=personEntry[1] %}
-
-	<div class="container">
-		<div class="row">
-		<div class="col-lg-12 text-center">
-			<h2 class="section-heading ">Quiénes somos</h2>
-		</div>
-		</div>
-	</div>
-</section>
-{% endcomment %}
+{% include nav.html masthead=true %}
 
 <div id="personcontainer">
   {% for personEntry in site.data.cvs %}

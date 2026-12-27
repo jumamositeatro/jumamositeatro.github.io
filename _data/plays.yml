@@ -1,19 +1,10 @@
 sirena:
-  active: true 
+  active: true
   title: La sirena en la niebla
-  #preview:
-    #active: false
-    #title: "Jumamosi teatro: La sirena en la niebla"
-    #description: ""
-    #image: https://jumamositeatro.github.io/assets/img/sirena/sirenasmall.jpg
-    #url: ""
 
   header:
-    title: "<img src='assets/img/sirena/titulosirena.png' class='w-100' alt='La sirena en la niebla'>" #La sirena en la niebla
-    #text: ¡Última oportunidad!<br />20 de junio
-    #button:
-      #text: COMPRAR ENTRADAS
-      #link: "https://www.atrapalo.com/entradas/la-sirena-en-la-niebla_e4921146/"
+    title_image: sirena/titulosirena.png
+    alt: La sirena en la niebla
 
   gallery:
     images:
@@ -98,17 +89,12 @@ sirena:
         image: sirena/team/andres.jpg
 
 desconectados:
-  active: true 
+  active: true
   title: Des-conectados
-  #preview:
-    #title: "Jumamosi teatro: Des-conectados"
-    #active: false
-    #description: ""
-    #image: 
-    #url: ""
 
   header:
-    title: "<img src='assets/img/desconectados/titulo.png' class='w-100' alt='Des-conectados'>"
+    title_image: desconectados/titulo.png
+    alt: Des-conectados
     text: <b>¡NOS VAMOS DE GIRA!</b><br/>Teba (Málaga) 15 de enero
     button:
       text: MÁS INFORMACIÓN (pendiente publicación)
@@ -209,7 +195,7 @@ desconectados:
   video: https://youtu.be/h_zLuVDz-lk?si=2zRE8M8_8saSshCg
 
 deshabitada:
-  active: true 
+  active: true
   title: Des-habitada
   preview:
     title: "Jumamosi teatro: Des-habitada"
@@ -219,8 +205,8 @@ deshabitada:
     url: "https://jumamositeatro.github.io/deshabitada.html"
 
   header:
-    title: "<img src='assets/img/deshabitada/titulo.png' class='w-100' alt='Des-habitada'>"
-    #title: Des-conectad@s #"<img src='XXXXXXXXXXXX' style='width: 100%;' alt='Des-conectados'>" #Des-conectados
+    title_image: deshabitada/titulo.png
+    alt: Des-habitada
     text: Teatro de las Aguas<br />3, 10, 18, 23, 30 diciembre
     button:
       text: COMPRAR ENTRADAS

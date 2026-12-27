@@ -1,47 +1,27 @@
 ---
 ---
 @charset "utf-8";
-// Core variables and mixins
-@import "base/variables.scss";
-@import "base/mixins.scss";
-
-// Custom Fonts
-{% if site.data.style.fonts %}
-  {% for font in site.data.style.fonts %}
-    @mixin {{font.for}}-font {
-      font-family: "{{ font.name }}", -apple-system, BlinkMacSystemFont, "Segoe UI",
-      Roboto, "Helvetica Neue", Arial, sans-serif, "Apple Color Emoji",
-      "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
-    }
-  {% endfor %}
-{% endif %}
-
-// Custom colors
-$primary: {{ site.data.style.highlight | default: "#fed136" }} !default;
-$white: {{ site.data.style.white | default: "#fff" }} !default;
-$black: {{ site.data.style.black | default: "#000" }} !default;
-
-// Custom Images
-$header-image: "{{ site.data.style.header-image }}";
-$contact-image: "{{ site.data.style.contact-image }}";
+@use "base/variables" as * with (
+  $primary: {{ site.data.style.highlight | default: "#fed136" }},
+  $white: {{ site.data.style.white | default: "#fff" }},
+  $black: {{ site.data.style.black | default: "#000" }},
+  $contact-image: "{{ site.data.style.contact-image }}"
+);
 
 // Global CSS
-@import "base/page.scss";
+@use "base/page";
 
 // Components
-@import "components/buttons.scss";
-@import "components/navbar.scss";
-@import "components/client-scroll.scss";
+@use "components/buttons";
+@use "components/navbar";
 
 // Layout
-@import "layout/masthead.scss";
-@import "layout/services.scss";
-@import "layout/portfolio.scss";
-@import "layout/timeline.scss";
-@import "layout/team.scss";
-@import "layout/contact.scss";
-@import "layout/footer.scss";
-
+@use "layout/masthead";
+@use "layout/services";
+@use "layout/portfolio";
+@use "layout/team";
+@use "layout/contact";
+@use "layout/footer";
 
 // **** Custom
 
@@ -51,10 +31,6 @@ $contact-image: "{{ site.data.style.contact-image }}";
 
 .navbar-solid {
   background-color: $gray-900 !important;
-}
-
-.masthead-logo {
-  width: 80%;
 }
 
 .star {
@@ -84,59 +60,41 @@ textarea.form-control {
   }
 }
 
+// Per-play theming: page layouts set a body class (sirena, desconectados, ...).
+// The shared body and header.masthead rules in _sass/ read these custom properties.
 body.sirena {
-  background-image: url("../img/sirena/fondomar.jpg");
-  background-position: bottom;
-  background-repeat: no-repeat;
-  background-size: auto 100%;
-
-  background-color: $gray-900;
-  color: white;
-
-  header.masthead {
-    color: white;
-    background-image: url("../img/sirena/header.png");
-    background-repeat: no-repeat;
-    background-attachment: scroll;
-    background-position: center center;
-    background-size: cover;
-  }
+  --page-background-image: url("../img/sirena/fondomar.jpg");
+  --masthead-background: url("../img/sirena/header.png");
 }
 
 body.desconectados {
-  background-color: $gray-900;
-  color: white;
+  --masthead-background:
+    linear-gradient(rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.2)),
+    url("../img/desconectados/header.jpg");
+  --masthead-intro-padding-top: 170px;
+  --masthead-intro-padding-top-md: 170px;
+  --masthead-posthead-filter: brightness(70%);
 
   header.masthead {
     color: white;
     overflow: hidden;
     position: relative;
     width: 100%;
+    background-image: none;
 
     &::before {
       content: "";
       position: absolute;
-      inset: 0; // Equivalente moderno a top: 0; right: 0; bottom: 0; left: 0;
-      // CAPA CLARA (Overlay) sobre la imagen
-      background-image: 
-        linear-gradient(rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.2)), // Superposición blanca
-        url("../img/desconectados/header.jpg");
-
+      inset: 0;
+      background-image: var(--masthead-background);
       background-repeat: no-repeat;
       background-attachment: scroll;
       background-position: center center;
       background-size: cover;
       filter: blur(4px);
       transform: scale(1.1);
-      // z-index: 1;
     }
-    .intro-text {
-      padding-top: 170px;
-    }
-    .posthead {
-      //backdrop-filter: blur(5px) brightness(40%);
-      backdrop-filter: brightness(70%);
-    }
+
     .intro-lead-in,
     .intro-lead-in p {
       font-size: 200%;
@@ -153,66 +111,27 @@ body.desconectados {
 }
 
 body.deshabitada {
-  background-position: bottom;
-  background-repeat: no-repeat;
-  background-size: auto 100%;
-  background-color: #2c1a4d; // #160d27; // $purple-900;
-  color: white;
-
-  header.masthead {
-    color: white;
-    background-image: url("../img/deshabitada/header.jpg");
-    background-repeat: no-repeat;
-    background-attachment: scroll;
-    background-position: center center;
-    background-size: cover;
-  }
+  --page-background: #2c1a4d;
+  --masthead-background: url("../img/deshabitada/header.jpg");
 }
 
 body.jumamosi {
+  --masthead-background: url("../img/jumamosi/gallery/escenariovacio.jpg");
+  --masthead-title-width: 80%;
+  --masthead-posthead-filter: blur(5px) brightness(40%);
+  --masthead-intro-padding-top-md: 60px;
+  --masthead-intro-padding-bottom-md: 50px;
+
   .navbar-brand * {
     display: none;
   }
   .navbar-shrink .navbar-brand * {
     display: block;
   }
-
-
-  header.masthead {
-    color: white;
-    background-image: url("../img/jumamosi/gallery/escenariovacio.jpg");
-    background-repeat: no-repeat;
-    background-attachment: scroll;
-    background-position: center center;
-    background-size: cover;
-    .posthead {
-      backdrop-filter: blur(5px) brightness(40%);
-    }
-  }
-
-  @media (min-width: 768px) {
-    header.masthead {
-      // background-color: black;
-
-      .intro-text {
-        padding-top: 60px;
-        padding-bottom: 50px;
-      }
-    }
-  }
 }
 
 body.nosotros {
-  .intro-text {
-    padding-bottom: 0;
-  }
-
-  @media (min-width: 768px) {
-    header.masthead {
-      .intro-text {
-        padding-top: 90px;
-        padding-bottom: 0;
-      }
-    }
-  }
-} 
+  --masthead-intro-padding-bottom: 0;
+  --masthead-intro-padding-top-md: 90px;
+  --masthead-intro-padding-bottom-md: 0;
+}
